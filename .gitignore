@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.claude/settings.local.json
+
+# Private working notes and AI tooling
+AGENTS.md
+CLAUDE.md
+PROGRESS.md
+.claude/
+.impeccable/
