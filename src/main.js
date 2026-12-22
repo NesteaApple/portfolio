@@ -19,8 +19,8 @@ function projectVisual(p) {
   if (p.images) {
     const { desktop, phone } = p.images;
     return el('div', { class: 'shots' },
-      el('img', { class: 'shot-desktop', src: base + desktop.src, alt: desktop.alt, width: 1600, height: 900, loading: 'lazy' }),
-      phone && el('img', { class: 'shot-phone', src: base + phone.src, alt: phone.alt, width: 390, height: 844, loading: 'lazy' }));
+      el('img', { class: 'shot-desktop', src: base + desktop.src, alt: desktop.alt, width: desktop.width, height: desktop.height, loading: 'lazy' }),
+      phone && el('img', { class: 'shot-phone', src: base + phone.src, alt: phone.alt, width: phone.width, height: phone.height, loading: 'lazy' }));
   }
   return el('ol', { class: 'flow', 'aria-label': `How ${p.title} works` },
     ...p.flow.map((s) => el('li', { class: s.layer }, el('strong', {}, s.title), el('span', {}, s.text))));

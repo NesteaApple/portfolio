@@ -20,8 +20,8 @@ export const projects = [
     tech: ['Laravel', 'Tailwind CSS', 'PostgreSQL', 'SQLite', 'Docker'],
     layers: ['interface', 'application', 'data'],
     images: {
-      desktop: { src: 'images/event-checkin-desktop.webp', alt: 'Door check-in screen showing a green Checked in result' },
-      phone: { src: 'images/event-checkin-phone.webp', alt: 'Event ticket with a QR code on a phone' },
+      desktop: { src: 'images/event-checkin-desktop.webp', width: 1600, height: 900, alt: 'Door check-in screen showing a green Checked in result' },
+      phone: { src: 'images/event-checkin-phone.webp', width: 390, height: 844, alt: 'Event ticket with a QR code on a phone' },
     },
     links: [
       { label: 'Open live app', href: 'https://cebu-event-checkin.onrender.com' },
@@ -36,18 +36,17 @@ export const projects = [
     role: 'Lead full-stack developer, team of 3',
     tech: ['Laravel', 'Livewire 3', 'Tailwind CSS', 'MySQL', 'Three.js'],
     layers: ['interface', 'application', 'data'],
-    flow: [
-      { layer: 'data', title: 'PDF reviewer', text: 'Study material goes in' },
-      { layer: 'application', title: 'Validated questions', text: "Tagged by Bloom's Taxonomy" },
-      { layer: 'interface', title: 'Adaptive quiz', text: 'Students review and see progress' },
-    ],
+    images: {
+      desktop: { src: 'images/syensiya-desktop.webp', width: 1366, height: 768, alt: 'SYENSIYA welcome page: Review for scholarship and entrance exams' },
+      phone: { src: 'images/syensiya-phone.webp', width: 390, height: 844, alt: 'Practice results on a phone showing 11 of 16 correct' },
+    },
     links: [],
-    note: 'The code is private.',
+    note: 'The code is private. Screens show test data.',
   },
   {
     title: 'Sentinel Gateway',
-    summary: 'A three-node wireless security network that sends sensor alerts over LoRa radio.',
-    detail: 'I led the firmware, circuit wiring and integration, including the cooldown that stops repeated alerts.',
+    summary: 'A three-node wireless security network that sends sensor alerts over LoRa radio, built for difficult terrain.',
+    detail: 'Alerts keep moving as long as the nodes can reach each other. I led the firmware, circuit wiring and integration, including the cooldown that stops repeated alerts.',
     role: 'Lead systems developer, team of 6',
     tech: ['C/C++', 'ESP32', 'LoRa', 'GPS', 'HTML/CSS/JS'],
     layers: ['interface', 'application', 'hardware'],
