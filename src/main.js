@@ -121,11 +121,13 @@ const explore = document.querySelector('#stack');
 const stackView = document.querySelector('#stack-view');
 const picker = document.querySelector('#stack-picker');
 const status = document.querySelector('#stack-status');
+const toggle = document.querySelector('#stack-toggle');
 const labels = layers.map((l) => el('li', { class: l.id }, el('strong', {}, l.short ?? l.name), el('span', {}, l.role)));
 document.querySelector('#stack-labels').append(...labels);
 
 const listNames = new Intl.ListFormat('en', { type: 'conjunction' });
 let picked = null;
+let opened = false;
 
 function pick(project) {
   picked = project;
@@ -141,9 +143,27 @@ function pick(project) {
 
 picker.append(...[null, ...projects].map((project) => {
   const button = el('button', { type: 'button', 'aria-pressed': String(!project) }, project?.title ?? 'All layers');
-  button.addEventListener('click', () => pick(project));
+  button.addEventListener('click', () => {
+    pick(project);
+    setOpened(true);
+  });
   return button;
 }));
+
+// Opening is always a click or tap, so scrolling only ever scrolls the page.
+function setOpened(value) {
+  opened = value;
+  toggle.textContent = opened ? 'Put it back together' : 'Take it apart';
+  stack?.setOpen(opened);
+}
+
+function toggleStack() {
+  if (opened && picked) pick(null); // a closed stack has no layers to highlight
+  setOpened(!opened);
+}
+
+toggle.addEventListener('click', toggleStack);
+stackView.querySelector('canvas').addEventListener('click', toggleStack);
 
 async function startStack() {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -156,24 +176,8 @@ async function startStack() {
   }
   explore.classList.add('is-3d');
   stack.setDark(isDark());
-  const stage = explore.querySelector('.explore-stage');
-  const update = () => {
-    // Without a pinned stage (reduced motion, very short screens) show it open.
-    if (getComputedStyle(stage).position !== 'sticky') {
-      stack.setOpen(1);
-      return;
-    }
-    const travel = explore.offsetHeight - innerHeight;
-    // Fully open at 70% of the scroll, leaving time to look at it.
-    stack.setOpen(-explore.getBoundingClientRect().top / (travel * 0.7));
-  };
-  if (!still) {
-    document.querySelector('#stack-hint').textContent = 'Scroll to take it apart, or pick a project to see the layers I worked with.';
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-  }
-  update();
-  pick(picked);
+  stack.setActive(picked?.layers ?? null);
+  stack.setOpen(opened);
 }
 
 // Load Three.js only when the visitor gets close to the section.

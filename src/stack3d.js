@@ -172,7 +172,7 @@ export function createStack({ canvas, labels, order, still }) {
     stack.rotation.y = mix(-0.95, -0.5, t);
 
     const aspect = width / height;
-    const viewH = Math.max(9.3, 7.5 / aspect) / mix(1.4, 1, t);
+    const viewH = Math.max(9.3, 8.2 / aspect) / mix(1.4, 1, t);
     camera.top = viewH / 2;
     camera.bottom = -viewH / 2;
     const shift = SHIFT * t;
@@ -202,7 +202,7 @@ export function createStack({ canvas, labels, order, still }) {
       moving = true;
       return mix(from, to, k);
     };
-    open = step(open, active ? 1 : targetOpen);
+    open = step(open, targetOpen);
     for (const p of parts) p.light = step(p.light, !active || active.includes(p.id) ? 1 : 0);
     draw();
     running = moving;
@@ -223,8 +223,8 @@ export function createStack({ canvas, labels, order, still }) {
   });
   resize.observe(canvas.parentElement);
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver((entries) => {
+    visible = entries.at(-1).isIntersecting;
     if (visible) request();
   }).observe(canvas);
 
@@ -236,7 +236,7 @@ export function createStack({ canvas, labels, order, still }) {
       for (const p of parts) p.materials.get(BOARD)?.userData.base.copy(theme.board);
       request();
     },
-    setOpen(value) { targetOpen = clamp(value); request(); },
+    setOpen(value) { targetOpen = value ? 1 : 0; request(); },
     setActive(ids) { active = ids; request(); },
   };
 }

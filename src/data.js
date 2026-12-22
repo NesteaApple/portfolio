@@ -27,7 +27,7 @@ export const projects = [
       { label: 'Open live app', href: 'https://cebu-event-checkin.onrender.com' },
       { label: 'View code', href: 'https://github.com/NesteaApple/cebu-event-checkin' },
     ],
-    note: 'The live app runs on free hosting and can take up to a minute to wake up.',
+    note: 'The live app runs on free hosting and can take up to a minute to wake up. If you see an error, wait a moment and refresh.',
   },
   {
     title: 'S.Y.E.N.S.I.Y.A.',

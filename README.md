@@ -6,7 +6,7 @@ A personal portfolio that presents my work as four layers: interface, applicatio
 
 ## Features
 
-- A 3D stack that separates into four layers as you scroll; pick a project to light up the layers it uses
+- A 3D stack that separates into four layers at the press of a button; pick a project to light up the layers it uses
 - Home, Projects, Skills and Contact sections with smooth navigation
 - Dark mode that remembers your choice
 - Featured repositories with live details from the GitHub API
