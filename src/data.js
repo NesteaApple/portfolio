@@ -40,8 +40,10 @@ export const projects = [
       desktop: { src: 'images/syensiya-desktop.webp', width: 1366, height: 768, alt: 'SYENSIYA welcome page: Review for scholarship and entrance exams' },
       phone: { src: 'images/syensiya-phone.webp', width: 390, height: 844, alt: 'Practice results on a phone showing 11 of 16 correct' },
     },
-    links: [],
-    note: 'The code is private. Screens show test data.',
+    links: [
+      { label: 'Open live app', href: 'https://syensiya.site' },
+    ],
+    note: 'The code is private, and the app needs an account past the welcome page. Screens show test data.',
   },
   {
     title: 'Sentinel Gateway',
