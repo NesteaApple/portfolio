@@ -189,6 +189,8 @@ textarea { resize: vertical; }
 [aria-invalid='true'] { border-color: var(--error); }
 .error:not(:empty) { margin-top: .4rem; color: #8a0f20; font-weight: 600; }
 form .button { justify-self: start; }
+.button[aria-disabled='true'] { opacity: .65; cursor: progress; }
+.form-note { font-size: .95rem; }
 .success:not(:empty) { padding: 1.25rem 1.4rem; border-radius: .8rem; background: #fff; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.75rem var(--gutter); background: var(--ink); color: #fff; }

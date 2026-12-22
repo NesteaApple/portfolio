@@ -11,7 +11,7 @@ A personal portfolio that presents my work as four layers: interface, applicatio
 - Dark mode that remembers your choice
 - Featured repositories with live details from the GitHub API
 - Responsive layout for phones, tablets and desktops
-- Contact form with validation and a success message (it opens your email app; it does not send by itself)
+- Contact form with validation that sends messages through [Web3Forms](https://web3forms.com), with an email link as a fallback
 - Keyboard focus styles and reduced-motion support, plus a flat version when 3D is unavailable
 
 ## Technologies

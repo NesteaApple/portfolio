@@ -1,4 +1,4 @@
-import { github, layers, projects } from './data.js';
+import { contact, github, layers, projects } from './data.js';
 
 const base = import.meta.env.BASE_URL;
 let stack = null; // the 3D stack, once it has loaded
@@ -211,21 +211,58 @@ form.addEventListener('input', (e) => {
   success.replaceChildren();
 });
 
-form.addEventListener('submit', (e) => {
+const submitButton = form.querySelector('button[type=submit]');
+let sending = false;
+
+async function deliver({ name, email, message, botcheck }) {
+  if (!contact.accessKey) throw new Error('No form access key is set');
+  const response = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      access_key: contact.accessKey,
+      subject: `Portfolio message from ${name}`,
+      name, email, message,
+      ...(botcheck && { botcheck: true }), // only a bot can tick the hidden box
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const result = await response.json();
+  if (!response.ok || !result.success) throw new Error(`Form service answered ${response.status}`);
+}
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (sending) return;
   const invalid = Object.keys(checks).filter((name) => !validate(name));
   if (invalid.length) {
     success.replaceChildren();
     form.elements[invalid[0]].focus();
     return;
   }
-  const { name, email, message } = Object.fromEntries(new FormData(form));
-  const mail = `mailto:henreaidenrysaludo16@gmail.com?subject=${encodeURIComponent(`Portfolio message from ${name.trim()}`)}&body=${encodeURIComponent(`${message.trim()}\n\n${name.trim()}\n${email.trim()}`)}`;
-  // The form has no mail server yet, so say so and offer a way that really sends.
-  success.replaceChildren(
-    el('strong', {}, `Success! Thanks, ${name.trim()}.`),
-    el('p', {}, 'Your form is complete. This site does not deliver messages yet, so please send it from your email app.'),
-    el('a', { class: 'text-link', href: mail }, 'Open it in my email app'));
-  form.reset();
-  success.focus();
+  const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+  sending = true;
+  submitButton.setAttribute('aria-disabled', 'true');
+  submitButton.textContent = 'Sending...';
+  success.replaceChildren();
+  try {
+    await deliver(data);
+    success.replaceChildren(
+      el('strong', {}, `Success! Thanks, ${data.name}.`),
+      el('p', {}, 'Your message is on its way to my inbox.'));
+    form.reset();
+  } catch (error) {
+    // Keep what they typed, and offer a way that does not need the service.
+    console.info('The message was not sent.', error);
+    const mail = `mailto:${contact.email}?subject=${encodeURIComponent(`Portfolio message from ${data.name}`)}&body=${encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`)}`;
+    success.replaceChildren(
+      el('strong', {}, 'Your message was not sent.'),
+      el('p', {}, 'What you wrote is still in the form. Try again in a moment, or send it by email instead.'),
+      el('a', { class: 'text-link', href: mail }, 'Open it in my email app'));
+  } finally {
+    sending = false;
+    submitButton.removeAttribute('aria-disabled');
+    submitButton.textContent = 'Submit message';
+    success.focus();
+  }
 });

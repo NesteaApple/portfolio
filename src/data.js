@@ -78,6 +78,13 @@ export const projects = [
   },
 ];
 
+// Contact form delivery (web3forms.com). This access key is meant to be public:
+// it can only send messages to the owner's inbox, never read them.
+export const contact = {
+  email: 'henreaidenrysaludo16@gmail.com',
+  accessKey: '6b388544-23d3-4483-9ee5-66e584c94ba5',
+};
+
 // Repositories to feature. Language and last update come live from GitHub.
 export const github = {
   user: 'NesteaApple',
