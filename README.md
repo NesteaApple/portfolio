@@ -2,7 +2,7 @@
 
 A personal portfolio that presents my work as four layers: interface, application, data and hardware. Each project shows which layers it uses.
 
-**Live site:** not deployed yet
+**Live site:** https://nesteaapple.github.io/portfolio/
 
 ## Features
 
@@ -29,6 +29,10 @@ npm run dev
 ```
 
 Create a production build with `npm run build`, then check it with `npm run preview`.
+
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## Adding a project
 
