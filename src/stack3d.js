@@ -5,7 +5,11 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const C = { yellow: '#ffc531', cobalt: '#3446d8', sky: '#8f9cff', mint: '#86dfc6', green: '#2f9c80', ink: '#14162b', slate: '#3a3f66', white: '#ffffff' };
-const DIM = new Color('#dde2f1');
+const BOARD = '#14162c'; // the hardware slab, which lightens on a dark page
+const THEMES = {
+  light: { dim: new Color('#dde2f1'), board: new Color(BOARD) },
+  dark: { dim: new Color('#2b3052'), board: new Color('#474e85') },
+};
 const SLAB = 0.34;
 const CLOSED_GAP = SLAB + 0.02;
 const OPEN_GAP = 1.85;
@@ -91,7 +95,7 @@ function buildData() {
 }
 
 function buildHardware() {
-  const l = createLayer(C.ink);
+  const l = createLayer(BOARD);
   // A circuit board: chip, traces, pins, network port and radio antenna
   for (const z of [-0.45, 0, 0.45]) l.box(0.55, z, 1.7, 0.03, 0.06, C.yellow);
   for (const x of [-0.75, -0.35]) l.box(x, 0.95, 0.06, 0.03, 0.7, C.yellow);
@@ -143,6 +147,7 @@ export function createStack({ canvas, labels, order, still }) {
 
   let open = 0;
   let targetOpen = 0;
+  let theme = THEMES.light;
   let active = null; // null means every layer is lit
   let visible = true;
   let frame = 0;
@@ -160,7 +165,7 @@ export function createStack({ canvas, labels, order, still }) {
       p.group.position.y = ((parts.length - 1) / 2 - i) * gap - 0.35 * t;
       p.details.scale.y = Math.max(0.001, t);
       p.details.visible = i === 0 || t > 0.02;
-      for (const m of p.materials.values()) m.color.copy(DIM).lerp(m.userData.base, p.light);
+      for (const m of p.materials.values()) m.color.copy(theme.dim).lerp(m.userData.base, p.light);
     });
     // The top layer always shows its interface, so the closed block is recognizable.
     parts[0].details.scale.y = 1;
@@ -226,6 +231,11 @@ export function createStack({ canvas, labels, order, still }) {
   canvas.addEventListener('webglcontextrestored', request);
 
   return {
+    setDark(dark) {
+      theme = dark ? THEMES.dark : THEMES.light;
+      for (const p of parts) p.materials.get(BOARD)?.userData.base.copy(theme.board);
+      request();
+    },
     setOpen(value) { targetOpen = clamp(value); request(); },
     setActive(ids) { active = ids; request(); },
   };

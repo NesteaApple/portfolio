@@ -75,3 +75,14 @@ export const projects = [
     ],
   },
 ];
+
+// Repositories to feature. Language and last update come live from GitHub.
+export const github = {
+  user: 'NesteaApple',
+  repos: [
+    { name: 'portfolio', text: 'This website' },
+    { name: 'cebu-event-checkin', text: 'Event registration and QR check-in' },
+    { name: 'budget-tracker', text: 'Budget Tracker mobile app' },
+    { name: 'budget-backend', text: 'Budget Tracker API' },
+  ],
+};

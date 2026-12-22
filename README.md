@@ -8,6 +8,8 @@ A personal portfolio that presents my work as four layers: interface, applicatio
 
 - A 3D stack that separates into four layers as you scroll; pick a project to light up the layers it uses
 - Home, Projects, Skills and Contact sections with smooth navigation
+- Dark mode that remembers your choice
+- Featured repositories with live details from the GitHub API
 - Responsive layout for phones, tablets and desktops
 - Contact form with validation and a success message (it opens your email app; it does not send by itself)
 - Keyboard focus styles and reduced-motion support, plus a flat version when 3D is unavailable
@@ -36,4 +38,4 @@ Every push to `main` builds the site and publishes it to GitHub Pages (`.github/
 
 ## Adding a project
 
-Add one object to the `projects` list in `src/data.js`. The page builds the rest.
+Add one object to the `projects` list in `src/data.js`. The page builds the rest. Featured repositories are in the `github` list in the same file.

@@ -1,6 +1,7 @@
-import { layers, projects } from './data.js';
+import { github, layers, projects } from './data.js';
 
 const base = import.meta.env.BASE_URL;
+let stack = null; // the 3D stack, once it has loaded
 
 /** Small element builder. Text is always set as text, never as HTML. */
 function el(tag, props = {}, ...children) {
@@ -49,6 +50,59 @@ document.querySelector('#layer-list').append(...layers.map((l) =>
     el('div', {}, el('h3', {}, l.name), el('p', {}, l.role)),
     el('ul', {}, ...l.skills.map((s) => el('li', {}, s))))));
 
+// Dark mode: light by default, and the visitor's choice is saved.
+const root = document.documentElement;
+const themeToggle = document.querySelector('.theme-toggle');
+const isDark = () => root.dataset.theme === 'dark';
+
+function showTheme() {
+  themeToggle.setAttribute('aria-pressed', String(isDark()));
+  document.querySelector('meta[name="theme-color"]').content = isDark() ? '#0f1122' : '#f3f5fc';
+  stack?.setDark(isDark());
+}
+
+themeToggle.addEventListener('click', () => {
+  if (isDark()) delete root.dataset.theme;
+  else root.dataset.theme = 'dark';
+  try { localStorage.setItem('theme', isDark() ? 'dark' : 'light'); } catch { /* storage is blocked: the choice lasts for this visit */ }
+  showTheme();
+});
+
+// GitHub: the list is always there; live details are added when GitHub answers.
+const repoList = document.querySelector('#repo-list');
+const repoRows = new Map(github.repos.map((repo) => {
+  const meta = el('span', { class: 'repo-meta' });
+  repoList.append(el('li', {},
+    el('a', { class: 'text-link', href: `https://github.com/${github.user}/${repo.name}`, target: '_blank', rel: 'noopener' }, repo.name),
+    el('span', {}, repo.text), meta));
+  return [repo.name, meta];
+}));
+
+async function loadRepos() {
+  const key = 'github-repos';
+  const hour = 60 * 60 * 1000;
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(key)); } catch { /* ignore */ }
+  let repos = saved && Date.now() - saved.time < hour ? saved.repos : null;
+  if (!repos) {
+    const response = await fetch(`https://api.github.com/users/${github.user}/repos?per_page=100&sort=pushed`, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+    repos = (await response.json()).map(({ name, language, pushed_at }) => ({ name, language, pushed_at }));
+    try { sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), repos })); } catch { /* ignore */ }
+  }
+  const date = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric' });
+  for (const repo of repos) {
+    const meta = repoRows.get(repo.name);
+    if (meta) meta.textContent = [repo.language, `updated ${date.format(new Date(repo.pushed_at))}`].filter(Boolean).join(', ');
+  }
+}
+
+new IntersectionObserver(([entry], self) => {
+  if (!entry.isIntersecting) return;
+  self.disconnect();
+  loadRepos().catch((error) => console.info('Live GitHub details are unavailable.', error));
+}, { rootMargin: '800px 0px' }).observe(repoList);
+
 // Highlight the section being read in the navigation.
 const navLinks = [...document.querySelectorAll('.site-header nav a')];
 const observer = new IntersectionObserver((entries) => {
@@ -71,7 +125,6 @@ const labels = layers.map((l) => el('li', { class: l.id }, el('strong', {}, l.sh
 document.querySelector('#stack-labels').append(...labels);
 
 const listNames = new Intl.ListFormat('en', { type: 'conjunction' });
-let stack = null;
 let picked = null;
 
 function pick(project) {
@@ -102,6 +155,7 @@ async function startStack() {
     return;
   }
   explore.classList.add('is-3d');
+  stack.setDark(isDark());
   const stage = explore.querySelector('.explore-stage');
   const update = () => {
     // Without a pinned stage (reduced motion, very short screens) show it open.
@@ -128,6 +182,8 @@ new IntersectionObserver(([entry], self) => {
   self.disconnect();
   startStack();
 }, { rootMargin: '600px 0px' }).observe(explore);
+
+showTheme();
 
 // Contact form
 const form = document.querySelector('#contact-form');
