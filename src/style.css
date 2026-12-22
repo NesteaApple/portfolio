@@ -75,6 +75,34 @@ h1 { font-size: clamp(3rem, 7.6vw, 6rem); font-weight: 800; line-height: .94; le
 .sheet-label:hover strong { text-decoration: underline; text-underline-offset: .22em; }
 @keyframes unstack { from { transform: translateY(var(--from)); } }
 
+/* The stack: a flat list by default, 3D when the browser supports it */
+.explore { overflow-x: clip; }
+.explore-stage { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; padding: 5rem var(--gutter) var(--section); }
+.explore-copy > p { margin-top: 1.25rem; max-width: 36ch; color: var(--muted); }
+.picker { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
+.picker button { min-height: 2.75rem; padding: .5rem 1.1rem; border: 2px solid var(--ink); border-radius: .8rem; background: transparent; color: var(--ink); font: 600 1rem var(--body); cursor: pointer; }
+.picker button:hover { background: #e2e7f8; }
+.picker button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.explore-copy > .picker-status { min-height: 3.2em; color: var(--ink); font-weight: 500; }
+.explore-view { position: relative; }
+.explore-view canvas { display: none; }
+.explore-view li { display: flex; flex-direction: column; padding: 1.35rem 1.6rem; transition: opacity .2s; }
+.explore-view li:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+.explore-view li:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+.explore-view strong { font: 700 1.25rem/1.2 var(--display); }
+.explore-view li.is-dim { opacity: .3; }
+
+.is-3d .explore-stage { height: 100vh; height: 100svh; min-height: 34rem; padding-block: 4.5rem 1rem; }
+.is-3d .explore-view { height: 100%; min-height: 0; }
+.is-3d .explore-view canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-3d .explore-view li { position: absolute; left: 0; top: 0; padding: 0; background: none; color: var(--ink); opacity: 0; transition: none; pointer-events: none; }
+.is-3d .explore-view li span { max-width: 14ch; text-wrap: balance; color: var(--muted); font-size: .95rem; line-height: 1.3; }
+.is-3d .explore-view li.is-dim strong { color: #6a7090; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  .is-3d { height: 250vh; }
+  .is-3d .explore-stage { position: sticky; top: 0; }
+}
+
 /* Projects */
 .projects { padding: var(--section) var(--gutter); background: var(--surface); }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
@@ -135,12 +163,23 @@ form .button { justify-self: start; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.75rem var(--gutter); background: var(--ink); color: #fff; }
 
 @media (max-width: 860px) {
-  .hero, .project, .project-lead, .layer, .background, .contact { grid-template-columns: minmax(0, 1fr); }
+  .explore-stage, .hero, .project, .project-lead, .layer, .background, .contact { grid-template-columns: minmax(0, 1fr); }
   .stack { justify-self: start; }
+  .is-3d .explore-stage { grid-template-rows: auto minmax(0, 1fr); gap: 0; }
+  .explore-copy > .picker-status { margin-top: .75rem; }
+  .explore h2 { font-size: clamp(1.75rem, 8.4vw, 3.5rem); }
+  .is-3d .explore-view { margin-inline: calc(var(--gutter) * -1); }
+  .is-3d .explore-view strong { font-size: 1.05rem; }
+  .explore-copy > p { margin-top: .6rem; }
+  .explore-copy { min-width: 0; }
+  .picker { margin-top: 1rem; }
+  .is-3d .explore-view li span { display: none; }
   .project:nth-child(odd):not(.project-lead) .flow { order: 0; }
   .shot-phone { width: 27%; }
 }
 @media (max-width: 560px) {
+  .picker { flex-wrap: nowrap; margin: .5rem calc(var(--gutter) * -1) 0; padding: .5rem var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .picker button { flex: none; padding-inline: .9rem; }
   .wordmark { display: none; }
   .site-header { padding-inline: .5rem; }
   .site-header nav { width: 100%; justify-content: space-between; }
@@ -150,6 +189,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 @media (max-width: 360px) {
   .site-header nav a { padding-inline: .5rem; font-size: 1rem; }
   .tabs li { padding-inline: .65rem; }
+}
+/* Too short to pin: give the open stack its own space instead */
+@media (max-height: 33.99rem) {
+  .is-3d .explore-stage { height: 44rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

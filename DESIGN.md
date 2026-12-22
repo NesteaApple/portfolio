@@ -11,5 +11,5 @@
 
 - **Ground:** `#f3f5fc`; surface white; muted text `#4d5273`.
 - **Type:** Funnel Display for headings, Funnel Sans for text.
-- **Motion:** one moment, the sheets sliding apart on load. The planned 3D stack replaces it. Always respect reduced motion.
+- **Motion:** the sheets slide apart on load, then the 3D stack (`src/stack3d.js`) opens with scroll. Nothing else moves on its own. Reduced motion shows the stack already open; no WebGL shows the flat sheets.
 - **Avoid:** gradients, glass, glows, equal card grids, small labels above headings, fake statistics.

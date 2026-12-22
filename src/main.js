@@ -62,6 +62,73 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -54% 0px' });
 document.querySelectorAll('main > section').forEach((s) => observer.observe(s));
 
+// The stack: labels and project picker work on their own; 3D is added on top.
+const explore = document.querySelector('#stack');
+const stackView = document.querySelector('#stack-view');
+const picker = document.querySelector('#stack-picker');
+const status = document.querySelector('#stack-status');
+const labels = layers.map((l) => el('li', { class: l.id }, el('strong', {}, l.short ?? l.name), el('span', {}, l.role)));
+document.querySelector('#stack-labels').append(...labels);
+
+const listNames = new Intl.ListFormat('en', { type: 'conjunction' });
+let stack = null;
+let picked = null;
+
+function pick(project) {
+  picked = project;
+  const chosen = [...picker.children].find((b) => b.textContent === (project?.title ?? 'All layers'));
+  picker.scrollTo({ left: chosen.offsetLeft - picker.clientWidth / 3 });
+  for (const b of picker.children) b.setAttribute('aria-pressed', String(b.textContent === (project?.title ?? 'All layers')));
+  labels.forEach((node, i) => node.classList.toggle('is-dim', Boolean(project) && !project.layers.includes(layers[i].id)));
+  status.textContent = project
+    ? `${project.title} uses ${listNames.format(project.layers.map((id) => (layerById[id].short ?? layerById[id].name).toLowerCase()))}.`
+    : '';
+  stack?.setActive(project ? project.layers : null);
+}
+
+picker.append(...[null, ...projects].map((project) => {
+  const button = el('button', { type: 'button', 'aria-pressed': String(!project) }, project?.title ?? 'All layers');
+  button.addEventListener('click', () => pick(project));
+  return button;
+}));
+
+async function startStack() {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try {
+    const { createStack } = await import('./stack3d.js');
+    stack = createStack({ canvas: stackView.querySelector('canvas'), labels, order: layers.map((l) => l.id), still });
+  } catch (error) {
+    console.info('3D is unavailable, showing the flat stack instead.', error);
+    return;
+  }
+  explore.classList.add('is-3d');
+  const stage = explore.querySelector('.explore-stage');
+  const update = () => {
+    // Without a pinned stage (reduced motion, very short screens) show it open.
+    if (getComputedStyle(stage).position !== 'sticky') {
+      stack.setOpen(1);
+      return;
+    }
+    const travel = explore.offsetHeight - innerHeight;
+    // Fully open at 70% of the scroll, leaving time to look at it.
+    stack.setOpen(-explore.getBoundingClientRect().top / (travel * 0.7));
+  };
+  if (!still) {
+    document.querySelector('#stack-hint').textContent = 'Scroll to take it apart, or pick a project to see the layers I worked with.';
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+  }
+  update();
+  pick(picked);
+}
+
+// Load Three.js only when the visitor gets close to the section.
+new IntersectionObserver(([entry], self) => {
+  if (!entry.isIntersecting) return;
+  self.disconnect();
+  startStack();
+}, { rootMargin: '600px 0px' }).observe(explore);
+
 // Contact form
 const form = document.querySelector('#contact-form');
 const success = document.querySelector('#form-success');

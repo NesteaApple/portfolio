@@ -6,14 +6,16 @@ A personal portfolio that presents my work as four layers: interface, applicatio
 
 ## Features
 
+- A 3D stack that separates into four layers as you scroll; pick a project to light up the layers it uses
 - Home, Projects, Skills and Contact sections with smooth navigation
 - Responsive layout for phones, tablets and desktops
 - Contact form with validation and a success message (it opens your email app; it does not send by itself)
-- Keyboard focus styles and reduced-motion support
+- Keyboard focus styles and reduced-motion support, plus a flat version when 3D is unavailable
 
 ## Technologies
 
 - HTML, CSS and JavaScript
+- [Three.js](https://threejs.org), loaded only when the 3D section is near
 - [Vite](https://vite.dev) for development and builds
 - Funnel Display and Funnel Sans, self-hosted through Fontsource
 
