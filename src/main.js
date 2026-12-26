@@ -23,6 +23,10 @@ function projectVisual(p) {
       el('img', { class: 'shot-desktop', src: base + desktop.src, alt: desktop.alt, width: desktop.width, height: desktop.height, loading: 'lazy' }),
       phone && el('img', { class: 'shot-phone', src: base + phone.src, alt: phone.alt, width: phone.width, height: phone.height, loading: 'lazy' }));
   }
+  if (p.phones) {
+    return el('div', { class: 'phones' },
+      ...p.phones.map((s) => el('img', { src: base + s.src, alt: s.alt, width: s.width, height: s.height, loading: 'lazy' })));
+  }
   return el('ol', { class: 'flow', 'aria-label': `How ${p.title} works` },
     ...p.flow.map((s) => el('li', { class: s.layer }, el('strong', {}, s.title), el('span', {}, s.text))));
 }

@@ -46,6 +46,24 @@ export const projects = [
     note: 'The code is private, and the app needs an account past the welcome page. Screens show test data.',
   },
   {
+    title: 'Folio',
+    summary: 'A calm Android notebook for subjects, one-line tasks, sub-tasks, notes, links and photos. It works 100% offline.',
+    detail: 'Tasks stay short on the board and open into a read-only detail sheet, so nothing changes by accident. Hold and drag to reorder, and back up everything to one .zip file that shows a preview before it restores. It asks for no Android runtime permissions and passes 200+ automated tests.',
+    role: 'Solo project',
+    tech: ['Flutter', 'Dart', 'SQLite (sqflite)', 'ChangeNotifier', 'Android'],
+    layers: ['interface', 'application', 'data'],
+    phones: [
+      { src: 'images/folio-board-light.webp', width: 560, height: 1245, alt: 'Folio subjects board in the light theme, with one-line tasks grouped by subject' },
+      { src: 'images/folio-detail-light.webp', width: 560, height: 1245, alt: 'Folio read-only detail sheet showing a due date, notes and links' },
+      { src: 'images/folio-board-dark.webp', width: 560, height: 1245, alt: 'The same Folio subjects board in the dark theme' },
+    ],
+    links: [
+      { label: 'See Folio', href: 'https://nesteaapple.github.io/folio-releases/' },
+      { label: 'Release notes', href: 'https://github.com/NesteaApple/folio-releases/releases' },
+    ],
+    note: 'For Android only. The code is private. The Folio page has install steps and the SHA-256 checksum to verify the download.',
+  },
+  {
     title: 'Sentinel Gateway',
     summary: 'A three-node wireless security network that sends sensor alerts over LoRa radio, built for difficult terrain.',
     detail: 'Alerts keep moving as long as the nodes can reach each other. I led the firmware, circuit wiring and integration, including the cooldown that stops repeated alerts.',
@@ -90,8 +108,9 @@ export const github = {
   user: 'NesteaApple',
   repos: [
     { name: 'portfolio', text: 'This website' },
+    { name: 'folio-releases', text: 'Folio Android app releases' },
     { name: 'cebu-event-checkin', text: 'Event registration and QR check-in' },
-    { name: 'budget-tracker', text: 'Budget Tracker mobile app' },
     { name: 'budget-backend', text: 'Budget Tracker API' },
+    { name: 'budget-tracker', text: 'Budget Tracker mobile app' },
   ],
 };
