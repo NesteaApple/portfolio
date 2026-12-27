@@ -27,7 +27,7 @@ export const projects = [
       { label: 'Open live app', href: 'https://cebu-event-checkin.onrender.com' },
       { label: 'View code', href: 'https://github.com/NesteaApple/cebu-event-checkin' },
     ],
-    note: 'The live app runs on free hosting and can take up to a minute to wake up. If you see an error, wait a moment and refresh.',
+    note: 'The live app uses free hosting, so the first load can take a minute. If you see an error, wait and refresh.',
   },
   {
     title: 'S.Y.E.N.S.I.Y.A.',
@@ -37,7 +37,7 @@ export const projects = [
     tech: ['Laravel', 'Livewire 3', 'Tailwind CSS', 'MySQL', 'Three.js'],
     layers: ['interface', 'application', 'data'],
     images: {
-      desktop: { src: 'images/syensiya-desktop.webp', width: 1366, height: 768, alt: 'SYENSIYA welcome page: Review for scholarship and entrance exams' },
+      desktop: { src: 'images/syensiya-desktop.webp', width: 1366, height: 768, alt: 'SYENSIYA welcome page: Online review for your school' },
       phone: { src: 'images/syensiya-phone.webp', width: 390, height: 844, alt: 'Practice results on a phone showing 11 of 16 correct' },
     },
     links: [
@@ -48,7 +48,7 @@ export const projects = [
   {
     title: 'Folio',
     summary: 'A calm Android notebook for subjects, one-line tasks, sub-tasks, notes, links and photos. It works 100% offline.',
-    detail: 'Tasks stay short on the board and open into a read-only detail sheet, so nothing changes by accident. Hold and drag to reorder, and back up everything to one .zip file that shows a preview before it restores. It asks for no Android runtime permissions and passes 200+ automated tests.',
+    detail: 'Tasks open into a read-only sheet, so nothing changes by accident. Everything backs up to one .zip file. It asks for no Android runtime permissions and passes 200+ automated tests.',
     role: 'Solo project',
     tech: ['Flutter', 'Dart', 'SQLite (sqflite)', 'ChangeNotifier', 'Android'],
     layers: ['interface', 'application', 'data'],
@@ -61,7 +61,7 @@ export const projects = [
       { label: 'See Folio', href: 'https://nesteaapple.github.io/folio-releases/' },
       { label: 'Release notes', href: 'https://github.com/NesteaApple/folio-releases/releases' },
     ],
-    note: 'For Android only. The code is private. The Folio page has install steps and the SHA-256 checksum to verify the download.',
+    note: 'Android only, private code. The Folio page has install steps and a checksum to verify the download.',
   },
   {
     title: 'Sentinel Gateway',

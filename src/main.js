@@ -24,7 +24,7 @@ function projectVisual(p) {
       phone && el('img', { class: 'shot-phone', src: base + phone.src, alt: phone.alt, width: phone.width, height: phone.height, loading: 'lazy' }));
   }
   if (p.phones) {
-    return el('div', { class: 'phones' },
+    return el('div', { class: 'phones', role: 'group', 'aria-label': `${p.title} screens` },
       ...p.phones.map((s) => el('img', { src: base + s.src, alt: s.alt, width: s.width, height: s.height, loading: 'lazy' })));
   }
   return el('ol', { class: 'flow', 'aria-label': `How ${p.title} works` },
@@ -37,7 +37,7 @@ function projectView(p, index) {
     el('div', { class: 'project-copy' },
       el('h3', {}, p.title),
       el('p', { class: 'summary' }, p.summary),
-      el('p', {}, p.detail),
+      el('details', { class: 'more' }, el('summary', {}, `More about ${p.title}`), el('p', {}, p.detail)),
       el('ul', { class: 'tabs', 'aria-label': 'Layers used' },
         ...p.layers.map((id) => el('li', { class: id }, layerById[id].short ?? layerById[id].name))),
       el('dl', {},
@@ -49,6 +49,21 @@ function projectView(p, index) {
 }
 
 document.querySelector('#project-list').append(...projects.map(projectView));
+
+// Phones get a shorter list: the extra paragraph folds away and the app screens swipe sideways.
+const narrow = matchMedia('(max-width: 860px)');
+const swipes = matchMedia('(max-width: 560px)');
+function fitProjects() {
+  document.querySelectorAll('.more').forEach((d) => { d.open = !narrow.matches; });
+  document.querySelectorAll('.phones').forEach((row) => {
+    if (swipes.matches) row.tabIndex = 0; // lets a keyboard scroll the row
+    else row.removeAttribute('tabindex');
+  });
+}
+narrow.addEventListener('change', fitProjects);
+swipes.addEventListener('change', fitProjects);
+fitProjects();
+
 document.querySelector('#layer-list').append(...layers.map((l) =>
   el('div', { class: `layer ${l.id}`, id: `skill-${l.id}` },
     el('div', {}, el('h3', {}, l.name), el('p', {}, l.role)),

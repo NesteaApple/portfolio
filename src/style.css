@@ -138,6 +138,8 @@ h1 { font-size: clamp(3rem, 7.6vw, 6rem); font-weight: 800; line-height: .94; le
 .project-lead { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); border: 0; padding-top: 0; }
 .project h3 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 700; }
 .project-copy > p { margin-top: .9rem; color: var(--muted); }
+.more { margin-top: .9rem; color: var(--muted); }
+.more summary { display: none; }
 .project-copy > .summary { color: var(--text); font-size: 1.2rem; line-height: 1.45; }
 .tabs { display: flex; margin: 1.5rem 0; }
 .tabs li { padding: .35rem .9rem; font-size: .9rem; font-weight: 600; }
@@ -220,7 +222,20 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   .is-3d .explore-view li span { display: none; }
   .project:nth-child(odd):not(.project-lead) :is(.flow, .phones) { order: 0; }
   .shot-phone { width: 27%; }
-  .repos li { grid-template-columns: minmax(0, 1fr); padding: 1rem 0; }
+  .project { gap: 1.25rem; padding: 2rem 0; }
+  .project-lead { padding-top: 0; }
+  .projects { padding-block: 3.5rem; }
+  .section-head { margin-bottom: 1.75rem; }
+  .project-copy > .summary { font-size: 1.125rem; }
+  .more { margin-top: .25rem; }
+  .more summary { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; width: fit-content; color: var(--text); font-weight: 600; cursor: pointer; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ''; width: .5rem; height: .5rem; border: solid var(--link); border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); transition: transform .2s; }
+  .more[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+  .tabs { margin: .5rem 0 1rem; }
+  .flow li { padding: .9rem 1.4rem; }
+  .repos { padding-top: 2rem; }
+  .repos li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: .5rem 0; }
   .repos .repo-meta { text-align: left; }
 }
 @media (max-width: 560px) {
@@ -232,6 +247,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   .site-header nav a { padding: .65rem .6rem; }
   .theme-toggle { margin-left: 0; }
   .flow li:nth-child(n) { margin-inline: 0; }
+  .phones { grid-template-columns: repeat(3, 14rem); gap: 1rem; padding: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 1.25rem; scrollbar-width: none; }
+  .phones img { scroll-snap-align: start; border-width: .25rem; border-radius: 1.25rem; }
 }
 @media (max-width: 360px) {
   .site-header nav { gap: 0; }
